@@ -1,0 +1,30 @@
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment env
+<!DOCTYPE html>
+<html>
+<head>
+    <title>index form</title>
+    <environment include="Development">
+        <link href="~/lib/twitter-bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    </environment>
+    <environment exclude="Development">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    </environment>
+</head>
+<body>
+    <h3>Environment:@env.EnvironmentName</h3>
+    <h3>Click to navigate:</h3>
+    <a class="btn btn-primary" href="/Home/Login">Login</a>
+    @Html.ActionLink("Register", "Register", "Home", null, new { @class = "btn btn-primary" })
+    <a class="btn btn-primary" asp-controller="Home" asp-action="About">About</a>
+    <br/><br/>
+
+    <strong>Support:</strong>
+  <email target-address="support@nareshit.com"></email><br/>
+    <strong>Marketing:</strong>
+    <email mail-to="marketing" domain-name="nareshit.com"></email>
+    <br />
+    <strong>Sales:</strong>
+    <email mail-to="sales" domain-name="nareshit.com" inner-html="Contact"></email>
+</body>
+</html>
